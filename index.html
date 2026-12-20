@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amogh Naik | Data and AI Enthusiast</title>
+<meta name="description" content="Amogh Naik works where physical asset performance meets data science, building data pipelines, predictive models, LLM agents and dashboards for maintenance teams in aviation, trucking, cold chain and retail facilities.">
+<meta property="og:title" content="Amogh Naik | Data and AI Enthusiast">
+<meta property="og:description" content="Data pipelines, predictive models, LLM agents and dashboards that help maintenance teams find problems faster and fix them for good.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%23000'/%3E%3Cpath fill='%23fff' d='M3 4h2v2H3zM1 6h2v2H1zM1 8h2v2H1zM3 10h2v2H3zM11 4h2v2h-2zM13 6h2v2h-2zM13 8h2v2h-2zM11 10h2v2h-2zM9 3h1v2H9zM8 5h1v3H8zM7 8h1v3H7zM6 11h1v2H6z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/pixelify-sans@5/index.css">
+<style>
+  :root {
+    --bg: #000;
+    --fg: #fff;
+    --text: #e4e4e4;
+    --dim: #9b9b9b;
+    --line: #4a4a4a;
+    --ghost: #161616;
+    --pixel: "Pixelify Sans Variable", "Pixelify Sans", ui-monospace, monospace;
+    --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", "Courier New", monospace;
+    --wrap: 1240px;
+    --gutter: clamp(16px, 3.5vw, 36px);
+    --radius: 12px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: var(--pixel); font-size: 16px; line-height: 1.7; letter-spacing: 0.01em;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection { background: var(--fg); color: var(--bg); }
+  a { color: var(--fg); text-underline-offset: 4px; text-decoration-thickness: 1px; }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; border-radius: 4px; }
+  h1, h2, h3, h4, p, ul, dl, dd { margin: 0; }
+  ul { padding: 0; list-style: none; }
+
+  .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter); }
+
+  .skip { position: absolute; left: 12px; top: -60px; z-index: 50; background: var(--fg); color: var(--bg); padding: 8px 14px; border-radius: 6px; }
+  .skip:focus { top: 12px; }
+
+  /* Binary background */
+  .binary {
+    position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none;
+    font-family: var(--pixel); font-weight: 700; color: var(--ghost);
+    font-size: clamp(40px, 6vw, 84px); line-height: 1.3; white-space: nowrap; letter-spacing: 0.02em;
+    user-select: none;
+  }
+  .binary div { margin-left: -0.4em; }
+  .page { position: relative; z-index: 1; }
+
+  /* Nav */
+  .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 20; background: linear-gradient(#000 60%, rgba(0,0,0,0)); }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 76px; }
+  .home {
+    background: var(--fg); color: var(--bg); text-decoration: none;
+    font-weight: 600; font-size: 1.125rem; padding: 4px 18px 5px; border-radius: 2px;
+  }
+  .home:hover { background: #d9d9d9; }
+  .links { display: flex; align-items: center; gap: 14px; font-size: 1.0625rem; font-weight: 500; }
+  .links .slash { color: var(--dim); }
+  .links a { text-decoration: none; }
+  .links a:hover { text-decoration: underline; }
+
+  /* Hero */
+  .hero { min-height: 100vh; display: flex; align-items: center; padding: 104px 0 56px; }
+  .hero .wrap { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 32px; align-items: center; width: 100%; }
+  .hero-text { text-align: center; }
+  .tagname {
+    font-weight: 700; color: var(--fg); line-height: 1.05;
+    font-size: clamp(2.25rem, 1rem + 4.6vw, 5.25rem); letter-spacing: 0;
+  }
+  .tagname .br { color: var(--fg); }
+  .role { color: var(--fg); font-weight: 600; font-size: clamp(1.375rem, 1rem + 1.2vw, 2rem); margin-top: 14px; }
+  .meta { color: var(--dim); font-size: 1rem; margin-top: 12px; letter-spacing: 0.06em; }
+  .meta .dot { display: inline-block; width: 9px; height: 9px; background: var(--fg); margin-right: 10px; vertical-align: 1px; animation: blink 1.2s steps(1, end) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .hero-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+  .pbtn {
+    display: inline-block; text-decoration: none; font-weight: 600; font-size: 1.0625rem;
+    padding: 9px 20px 10px; border: 2px solid var(--fg); border-radius: 8px; color: var(--fg); background: var(--bg);
+  }
+  .pbtn:hover { background: var(--fg); color: var(--bg); }
+  .pbtn.solid { background: var(--fg); color: var(--bg); }
+  .pbtn.solid:hover { background: #d9d9d9; border-color: #d9d9d9; }
+
+  .ascii { position: relative; display: flex; flex-direction: column; align-items: center; }
+  .ascii pre {
+    margin: 0; font-family: var(--mono); line-height: 1; color: var(--fg);
+    white-space: pre; letter-spacing: 0; font-size: 8px;
+  }
+  .ascii pre { cursor: pointer; }
+  .scene-hint { color: #6f6f6f; font-size: 0.75rem; margin-top: 2px; text-align: center; }
+  .ascii figcaption { margin-top: 14px; color: var(--dim); font-size: 0.875rem; text-align: center; max-width: 44ch; min-height: 3.2em; }
+
+  /* Layout below hero */
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 40px; align-items: start; padding-bottom: 40px; }
+  .side { position: sticky; top: 92px; }
+
+  /* Window card */
+  .win { background: var(--bg); border: 2px solid var(--fg); border-radius: var(--radius); overflow: hidden; }
+  .win-bar { background: #f2f2f2; height: 26px; display: flex; align-items: center; gap: 7px; padding: 0 12px; }
+  .win-bar i { width: 10px; height: 10px; border-radius: 50%; background: #000; display: block; }
+  .win-bar .win-label { margin-left: auto; color: #000; font-size: 0.8125rem; font-weight: 500; }
+  .win-body { padding: 20px 22px 24px; }
+
+  /* Terminal sidebar */
+  .term dt { color: var(--fg); font-weight: 600; margin-top: 12px; }
+  .term dt:first-child { margin-top: 0; }
+  .term dt::before { content: "❯ "; }
+  .term dd { color: var(--text); padding-left: 1.2em; }
+  .term .caret { display: inline-block; width: 0.6em; height: 1.05em; background: var(--fg); vertical-align: -0.15em; animation: blink 1.1s steps(1, end) infinite; }
+  .term .tl { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+
+  /* Sections */
+  .section { padding: 72px 0 8px; }
+  .section:first-child { padding-top: 24px; }
+  .section h2 {
+    text-align: center; font-weight: 700; color: var(--fg); line-height: 1.1;
+    font-size: clamp(2rem, 1.2rem + 2.6vw, 3.5rem); margin-bottom: 36px;
+  }
+  .about p { text-align: center; color: var(--text); font-size: 1.0625rem; max-width: 62ch; margin: 0 auto; }
+  .about .community { color: var(--dim); font-size: 0.9375rem; margin-top: 16px; }
+
+  .card-title { color: var(--fg); font-weight: 600; font-size: 1.25rem; line-height: 1.35; }
+  .card-title::before { content: "❯ "; }
+  .card-meta { color: var(--fg); font-weight: 500; margin-top: 8px; line-height: 1.45; }
+  .card-sub { color: var(--dim); font-size: 0.9375rem; margin-top: 4px; }
+
+  .points { margin-top: 12px; }
+  .points li { position: relative; padding-left: 18px; margin-top: 8px; font-size: 0.9375rem; line-height: 1.65; }
+  .points li::before { content: "•"; position: absolute; left: 2px; top: 0; color: var(--fg); }
+  .points ul { margin-top: 4px; }
+  .points ul li { margin-top: 2px; }
+  .points ul li::before { content: "-"; }
+  .points.is-collapsed > li.extra { display: none; }
+  .more {
+    margin-top: 14px; font: inherit; font-weight: 600; font-size: 0.9375rem; cursor: pointer;
+    background: var(--bg); color: var(--fg); border: 2px solid var(--fg); border-radius: 8px; padding: 4px 14px 5px;
+  }
+  .more:hover { background: var(--fg); color: var(--bg); }
+  .tools { color: var(--dim); font-size: 0.875rem; margin-top: 14px; }
+
+  /* Timeline */
+  .timeline { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 60px; row-gap: 28px; align-items: start; }
+  .timeline::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; background: var(--line); transform: translateX(-1px); }
+  .tl-item { position: relative; }
+  .tl-item:nth-child(1) { grid-column: 1; grid-row: 1; }
+  .tl-item:nth-child(2) { grid-column: 2; grid-row: 1 / span 2; margin-top: 150px; }
+  .tl-item:nth-child(3) { grid-column: 1; grid-row: 2; }
+  .tl-item::after {
+    content: ""; position: absolute; top: 40px; width: 14px; height: 14px; border-radius: 50%;
+    background: var(--fg); border: 3px solid var(--bg); box-shadow: 0 0 0 2px var(--fg);
+  }
+  .tl-item:nth-child(odd)::after { right: -40px; }
+  .tl-item:nth-child(even)::after { left: -40px; }
+
+  /* Projects */
+  .filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: -12px 0 28px; }
+  .filters button {
+    font: inherit; font-size: 0.9375rem; font-weight: 600; cursor: pointer;
+    background: var(--bg); color: var(--fg); border: 2px solid var(--fg); border-radius: 999px; padding: 3px 14px 4px;
+  }
+  .filters button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
+  .filters button:hover { background: #222; }
+  .filters button[aria-pressed="true"]:hover { background: #d9d9d9; }
+  .projects { display: grid; gap: 22px; }
+  .project[hidden] { display: none; }
+  .stack { color: var(--dim); font-size: 0.9375rem; margin-top: 6px; }
+  .tag { display: inline-block; margin-left: 8px; font-size: 0.75rem; font-weight: 600; background: var(--fg); color: var(--bg); padding: 0 8px; border-radius: 4px; vertical-align: 3px; }
+  .plinks { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 16px; }
+  .plinks a { font-weight: 600; text-decoration: underline; }
+  .plinks a::after { content: " ›"; }
+
+  /* Education */
+  .edu { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  .edu .win:last-child { grid-column: 1 / -1; }
+
+  /* Skills */
+  .skill-group + .skill-group { margin-top: 26px; }
+  .skill-group h3 { text-align: center; color: var(--dim); font-weight: 500; font-size: 0.9375rem; margin-bottom: 10px; }
+  .pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+  .pills li { background: var(--fg); color: var(--bg); font-weight: 600; font-size: 0.9375rem; padding: 2px 16px 3px; border-radius: 999px; line-height: 1.6; }
+
+  /* Contact */
+  .contact { text-align: center; }
+  .contact p { max-width: 56ch; margin: 0 auto; }
+  .mail { display: inline-block; margin: 24px 0 24px; font-weight: 700; font-size: clamp(1.25rem, 0.8rem + 2.2vw, 2.25rem); overflow-wrap: anywhere; }
+
+  footer { padding: 56px 0 48px; display: flex; justify-content: center; }
+  footer div { border: 2px solid var(--fg); padding: 10px 26px 11px; font-weight: 500; background: var(--bg); }
+
+  @media (max-width: 1080px) {
+    .layout { grid-template-columns: 1fr; }
+    .side { position: static; order: -1; max-width: 560px; width: 100%; margin: 0 auto; }
+  }
+  @media (max-width: 900px) {
+    .hero { min-height: 0; padding-top: 110px; }
+    .hero .wrap { grid-template-columns: 1fr; gap: 40px; }
+  }
+  @media (max-width: 760px) {
+    .timeline { display: block; }
+    .timeline::before { left: 7px; }
+    .tl-item, .tl-item:nth-child(2) { margin: 0 0 22px 32px; }
+    .tl-item:nth-child(odd)::after, .tl-item:nth-child(even)::after { left: -34px; right: auto; }
+    .edu { grid-template-columns: 1fr; }
+    .links .opt { display: none; }
+    .win-body { padding: 18px 16px 20px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .meta .dot, .term .caret { animation: none; }
+  }
+  @media print {
+    .binary, .nav, .more, .filters, .ascii { display: none; }
+    .points.is-collapsed > li.extra { display: list-item; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="binary" id="binary" aria-hidden="true"></div>
+
+<div class="page">
+<header class="nav">
+  <div class="wrap">
+    <a class="home" href="#top">Amogh</a>
+    <nav class="links" aria-label="Site">
+      <span class="slash opt" aria-hidden="true">/</span><a class="opt" href="#work">Work</a>
+      <span class="slash opt" aria-hidden="true">/</span><a class="opt" href="#projects">Projects</a>
+      <span class="slash" aria-hidden="true">/</span><a href="https://github.com/Amoghdatascience" rel="noopener">GitHub</a>
+      <span class="slash" aria-hidden="true">/</span><a href="resume.pdf">Resume</a>
+      <span class="slash" aria-hidden="true">/</span>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap">
+      <div class="hero-text">
+        <h1 class="tagname"><span class="br" aria-hidden="true">&lt;</span>AmoghNaik<span class="br" aria-hidden="true"> /&gt;</span></h1>
+        <p class="role">Data and AI Enthusiast</p>
+        <p class="meta"><span class="dot" aria-hidden="true"></span>Seeking full-time roles</p>
+        <p class="meta">M.S. Data Science · RIT · May 2027</p>
+        <div class="hero-actions">
+          <a class="pbtn solid" href="mailto:amoghnaik1166@gmail.com">Get in touch</a>
+          <a class="pbtn" href="https://www.linkedin.com/in/am0ghnaik1166/" rel="noopener">LinkedIn</a>
+          <a class="pbtn" href="resume.pdf">Resume</a>
+        </div>
+      </div>
+      <figure class="ascii">
+        <pre id="fan" role="button" tabindex="0" aria-label="ASCII animation of my work: jet engine, truck engine, sensor graphs, neural network and fleet simulation. Press to show the next one."></pre>
+        <figcaption id="sceneCap">Jet engines: predicting failures from flight and maintenance data</figcaption>
+        <p class="scene-hint">Click or tap the animation to switch</p>
+      </figure>
+    </div>
+  </section>
+
+  <div class="wrap layout">
+    <div class="main-col">
+
+      <section class="section about" id="about" aria-labelledby="about-h">
+        <h2 id="about-h"><span aria-hidden="true">&lt;</span>About Me<span aria-hidden="true"> /&gt;</span></h2>
+        <p>I work where physical asset performance meets data science. I have hands-on experience across aviation, trucking, cold chain and retail facilities, building data pipelines, predictive models, LLM agents and dashboards that help maintenance teams find problems faster and fix them for good.</p>
+        <p class="community">Outside work, I taught math pro bono to underprivileged kids in India.</p>
+      </section>
+
+      <section class="section" id="work" aria-labelledby="work-h">
+        <h2 id="work-h"><span aria-hidden="true">&lt;</span>Work Experience<span aria-hidden="true"> /&gt;</span></h2>
+        <ol class="timeline" style="list-style:none;padding:0;margin:0">
+
+          <li class="tl-item">
+            <article class="win">
+              <div class="win-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+              <div class="win-body">
+                <h3 class="card-title">Data Science Intern</h3>
+                <p class="card-meta">Wegmans Food Markets, Development Tech, Real Assets</p>
+                <p class="card-sub">Rochester, NY · Aug 2026 to Dec 2026</p>
+                <ul class="points" id="points-wegmans" data-show="4">
+                  <li>Built a production PySpark pipeline in Microsoft Fabric pulling 50,000 construction issue records per run from the Autodesk API through secure, authenticated access, with automated checks for duplicates, missing fields and issue counts.</li>
+                  <li>Built a refrigerant leak detection pipeline in Microsoft Fabric across about 110 stores for EPA compliance. It tracks daily refrigerant weight per system, fits a rolling 30-day regression converted to pounds lost per week, treats day-over-day jumps of 1 lb or more as technician top-offs and flags systems losing 0.5+ lb per week to the Maintenance Operations Center, replacing reliance on fixed-threshold alarms.</li>
+                  <li>Audited 12 months of contractor bills to assess the auto-approval billing process, flagging $140K in overcharges and 45 vendors missing rate cards. Presented the findings to the maintenance manager, which led to added human review steps.</li>
+                  <li>Worked on the API integration between Attune EAM and ServiceChannel, writing and running UAT and SIT test cases and catching asset and system code classes missing as facilities were onboarded.</li>
+                  <li>Forecasted procurement costs with Random Forest and Gradient Boosting models (R² about 0.85), reducing unplanned spend by 8%, and tracked forecast accuracy (MAPE) and bias.</li>
+                  <li>Audited and cleaned 2M+ EAM work order records, standardizing metadata to improve data quality and reporting accuracy.</li>
+                  <li>Built executive Power BI dashboards with SQL-driven metrics for vendor performance, inventory health and cost analysis.</li>
+                  <li>Built and documented Python and SQL Server pipelines automating 4 monthly reports over about 50K records.</li>
+                  <li>Ran discovery meetings with cross-functional teams to rank their needs, then built a scorecard prioritizing the department’s 15 upcoming projects.</li>
+                </ul>
+                <button class="more" type="button" aria-controls="points-wegmans" hidden></button>
+                <p class="tools">Tools: Microsoft Fabric · PySpark · SQL Server · Power BI · JIRA · Confluence · Excel</p>
+              </div>
+            </article>
+          </li>
+
+          <li class="tl-item">
+            <article class="win">
+              <div class="win-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+              <div class="win-body">
+                <h3 class="card-title">Machine Learning Researcher</h3>
+                <p class="card-meta">National General Aviation Flight Information Database (NGAFID), FAA-Funded Capstone</p>
+                <p class="card-sub">Rochester, NY · Jan 2026 to July 2026</p>
+                <ul class="points">
+                  <li>Turned unstructured aircraft maintenance write-ups into 51 structured failure categories at 98%+ accuracy using rules and NLP.</li>
+                  <li>Joined 350K+ aircraft work orders with flight sensor time series to build labeled data sets for predictive maintenance, including the intake gasket and rocker cover categories.</li>
+                  <li>Built an <a href="#proj-rag">agentic RAG system</a> over aircraft maintenance work orders as a product for technicians.</li>
+                  <li>Coordinated capstone teammates on the NGAFID data set project.</li>
+                </ul>
+              </div>
+            </article>
+          </li>
+
+          <li class="tl-item">
+            <article class="win">
+              <div class="win-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+              <div class="win-body">
+                <h3 class="card-title">Data Science Intern</h3>
+                <p class="card-meta">Penske Truck Leasing, Maintenance Analytics</p>
+                <p class="card-sub">Reading, PA · May 2025 to Dec 2025</p>
+                <ul class="points" id="points-penske" data-show="4">
+                  <li>Traced recurring roadside battery failures to a root cause. Repair codes only said “battery,” so I found “tailgate” repeating in driver and technician complaints and showed the failures happened only on trucks with tailgates and no secondary battery. This led to a new failure code and to making secondary batteries a priority on those trucks.</li>
+                  <li>Built the evaluation for an AWS Strands AI agent prototype scheduling technicians across shops, including a custom evaluator that flagged skill dilution (senior technicians given junior-level work).</li>
+                  <li>Gathered requirements from operations users and built Qlik Sense dashboards:
+                    <ul>
+                      <li>Repeated Proactive Scenario (1M records): time between repeat failures</li>
+                      <li>Service Request Aging (300K records, 15+ users): repair turnaround time</li>
+                      <li>Trailer Work Orders and VDA Team Performance (200K records, about 20 users): replaced the team’s main manual Excel reports</li>
+                    </ul>
+                    Presented the KPIs to the Diagnostics Manager.
+                  </li>
+                  <li>Built a dashboard for CBC, Penske’s battery servicing operation, tracking how many batteries were good to recharge and how many needed replacement.</li>
+                  <li>Ran A/B tests on truck firmware updates, comparing telemetry of updated and control trucks, and evaluated OEM firmware versions.</li>
+                  <li>Prototyped a C++ gRPC service decoding bit-packed J1939 CAN bus frames for over-the-air software updates, with unit tests.</li>
+                  <li>Handled ad hoc data requests by querying IBM AS/400 systems and data warehouses in SQL, working directly with the people who asked.</li>
+                  <li>Analyzed FleetNet data on the team that managed the platform.</li>
+                </ul>
+                <button class="more" type="button" aria-controls="points-penske" hidden></button>
+                <p class="tools">Tools: Qlik Sense · SQL · IBM AS/400 · AWS Strands · C++ · Microsoft Power Platform</p>
+              </div>
+            </article>
+          </li>
+
+        </ol>
+      </section>
+
+      <section class="section" id="projects" aria-labelledby="projects-h">
+        <h2 id="projects-h"><span aria-hidden="true">&lt;</span>Projects<span aria-hidden="true"> /&gt;</span></h2>
+        <div class="filters" role="group" aria-label="Filter projects">
+          <button type="button" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" data-filter="ai" aria-pressed="false">AI and LLM</button>
+          <button type="button" data-filter="pdm" aria-pressed="false">Predictive maintenance</button>
+          <button type="button" data-filter="vehicle" aria-pressed="false">Vehicle systems</button>
+          <button type="button" data-filter="opt" aria-pressed="false">Optimization</button>
+          <button type="button" data-filter="data" aria-pressed="false">Data engineering</button>
+          <button type="button" data-filter="web" aria-pressed="false">Full stack</button>
+        </div>
+
+        <div class="projects">
+          <article class="win project" id="proj-rag" data-cat="ai">
+            <div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span class="win-label">AI and LLM</span></div>
+            <div class="win-body">
+              <h3 class="card-title">Agentic RAG System for Maintenance Knowledge</h3>
+              <p class="stack">[Python · LLM Agents · RAG · Pydantic]</p>
+              <ul class="points">
+                <li>Built a local LLM agent as a product for technicians, answering questions over 230K+ work orders through tool calls with cited sources, aimed at better diagnostics and fewer repeat repairs.</li>
+                <li>Moved retrieval to hybrid BM25 and vector search with ranked evidence, raising MRR from 0.791 to 0.988 with 100% fact recall.</li>
+                <li>Blocked hallucinated answers by restricting a local 8B model to fixed tools via Pydantic structured outputs.</li>
+                <li>Controlled latency with generation caps and an evidence budget, verified by a 33-check test suite.</li>
+              </ul>
+              <div class="plinks"><a href="https://github.com/Amoghdatascience/agentic-rag" rel="noopener">View code</a></div>
+            </div>
+          </article>
+
+          <article class="win project" data-cat="ai">
+            <div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span class="win-label">AI and LLM</span></div>
+            <div class="win-body">
+              <h3 class="card-title">Salesforce Agentforce Maintenance Assistant <span class="tag">In progress</span></h3>
+              <p class="stack">[Salesforce Agentforce · Salesforce CLI]</p>
+              <ul class="points">
+                <li>Building an Agentforce version of the maintenance RAG project, with data loaded into a Developer Edition org through the Salesforce CLI.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="win project" data-cat="pdm">
+            <div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span class="win-label">Predictive maintenance</span></div>
+            <div class="win-body">
+              <h3 class="card-title">EV Lithium-Ion Battery Fleet Fault and Anomaly Detection</h3>
+              <p class="stack">[Python · Deep Learning · Time Series]</p>
+              <ul class="points">
+                <li>Built anomaly detection on a public data set of 690,000+ EV charging snippets from 347 vehicles and 3 brands.</li>
+                <li>Benchmarked the DyAD dynamical autoencoder against 4 baselines, including LSTM autoencoder, Deep SVDD and Gaussian Process, with 5-fold car-level cross-validation (best AUROC 0.95+).</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="win project" data-cat="pdm">
+            <div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span class="win-label">Predictive maintenance</span></div>
+            <div class="win-body">
+              <h3 class="card-title">NASA C-MAPSS Remaining Useful Life Prediction</h3>
+              <p class="stack">[Python · CNN-LSTM]</p>
+              <ul class="points">
+                <li>Predicted remaining useful life of turbofan engines from multivariate sensor data using a CNN-LSTM model.</li>
+              </ul>
+              <div class="plinks"><a href="https://github.com/Amoghdatascience/Remaining-Useful-Life-Nasa-C-Cmaps" rel="noopener">View code</a></div>
+            </div>
+          </article>
+
+          <article class="win project" data-cat="pdm">
+            <div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span class="win-label">Predictive maintenance</span></div>
+            <div class="win-body">
+              <h3 class="card-title">Maintenance Work Order Clustering Pipeline</h3>
+              <p class="stack">[Python · NLP · Clustering]</p>
+              <ul class="points">
+                <li>Clustering pipeline that groups maintenance work orders.</li>
+              </ul>
+              <div class="plinks"><a href="https://github.com/Amoghdatascience/maintenance-wko-clustering-pipeline" rel="noopener">View code</a></div>
+            </div>
+          </article>
+
+          <article class="win project" data-cat="vehicle">
+            <div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span class="win-label">Vehicle systems</span></div>
+            <div class="win-body">
+              <h3 class="card-title">Heavy-Duty Vehicle Diagnostics and OTA Telemetry Gateway</h3>
+              <p class="stack">[Python · SAE J1939 · CAN-FD]</p>
+              <ul class="points">
+                <li>ECU discovery (J1939/81) and VIN, software ID and calibration extraction across 14+ CAN hardware interfaces.</li>
+                <li>BAM and RTS/CTS transport reassembly for payloads up to 16 MB on CAN-FD, with live chassis PGN monitoring for safe parked states.</li>
+                <li>DM1, DM11 and DM22 fault code queries with deterministic timeouts, tested on a virtual CAN test suite.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="win project" data-cat="vehicle">
+            <div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span class="win-label">Vehicle systems</span></div>
+            <div class="win-body">
+              <h3 class="card-title">CAN Bus ECU Network Performance and OTA Benchmarking Framework</h3>
+              <p class="stack">[Python · Streamlit · pytest · GitHub Actions]</p>
+              <ul class="points">
+                <li>Simulated a 5-ECU vehicle CAN bus (ECM, TCM, BCM, ABS, OTA) across baseline, 3x stress and UDS firmware update scenarios.</li>
+                <li>Measured P50, P95 and P99 latency, jitter, throughput and drop rates, with Jinja2 HTML reports and a Streamlit dashboard.</li>
+                <li>A 20-test pytest suite in GitHub Actions CI enforces latency thresholds without physical hardware.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="win project" data-cat="opt">
+            <div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span class="win-label">Optimization</span></div>
+            <div class="win-body">
+              <h3 class="card-title">fleetsim Open-Source Contribution</h3>
+              <p class="stack">[Python · Go · Min-Cost Flow · Statistics]</p>
+              <ul class="points">
+                <li>Reproduced a robotaxi fleet dispatch simulator built on 3.3M NYC ride-hail trips.</li>
+                <li>Fixed a min-cost-flow repositioning sorting bug and an assignment-solver bug in both Python and the Go dispatch service, with regression tests.</li>
+                <li>Added paired 95% confidence intervals. Deadhead miles came out at 8.0% (95% CI 7.7% to 8.3%), with 41/41 tests passing.</li>
+                <li>Submitted the fixes as an upstream pull request.</li>
+              </ul>
+              <div class="plinks">
+                <a href="https://github.com/Amoghdatascience/fleetsim" rel="noopener">View code</a>
+                <a href="https://github.com/mashimar5/fleetsim/pull/1" rel="noopener">View pull request</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="win project" data-cat="opt">
+            <div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span class="win-label">Optimization</span></div>
+            <div class="win-body">
+              <h3 class="card-title">Ride-Hailing Dispatch Simulator with Reinforcement Learning</h3>
+              <p class="stack">[Python · Gymnasium · Stable-Baselines3 · Hungarian Algorithm]</p>
+              <ul class="points">
+                <li>Extended an open-source simulator built on 209K real orders from Didi (China’s ride-hailing app) and 6,000 vehicles.</li>
+                <li>Fixed 6 simulator bugs, sped up a full-day run from 19.8 s to 4.0 s and added 11 tests.</li>
+                <li>Built a Gymnasium vehicle repositioning environment where a supply and demand heuristic cut order rejects from 37.2% to 22.5%.</li>
+                <li>Trained PPO agents that beat no repositioning but not the heuristic.</li>
+                <li>Added an optimal Hungarian matcher and compared it with greedy matching over 5 seeds, measuring empty-driving tradeoffs with paired t-tests.</li>
+              </ul>
+              <div class="plinks"><a href="https://github.com/Amoghdatascience/Vehicles-Dispatch-Simulator" rel="noopener">View code</a></div>
+            </div>
+          </article>
+
+          <article class="win project" data-cat="data">
+            <div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span class="win-label">Data engineering</span></div>
+            <div class="win-body">
+              <h3 class="card-title">Credit Card Transaction Processing System using Lambda Architecture</h3>
+              <p class="stack">[Kafka · PySpark · MySQL · GitLab CI]</p>
+              <ul class="points">
+                <li>Built a real-time system flagging likely fraud through Kafka, updating credit limits in daily PySpark batches.</li>
+                <li>Made the Kafka consumer replay-safe by skipping duplicate transaction IDs and committing offsets manually after each message, verified by 8 replay, unit and crash tests.</li>
+                <li>Modeled cards, customers, transactions and card types in a 4-table MySQL schema, checked by a 2-stage GitLab CI pipeline.</li>
+              </ul>
+              <div class="plinks"><a href="https://github.com/Amoghdatascience/Credit-Card-Transaction-Processing-Systme-using-Lambda-Architecture" rel="noopener">View code</a></div>
+            </div>
+          </article>
+
+          <article class="win project" data-cat="data">
+            <div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span class="win-label">Data engineering</span></div>
+            <div class="win-body">
+              <h3 class="card-title">Healthcare Data Normalization and Analytics</h3>
+              <p class="stack">[PySpark · Data Modeling]</p>
+              <ul class="points">
+                <li>Normalized a flat legacy healthcare data set into a snowflake schema of 10 dimension tables and 1 fact table.</li>
+                <li>Generated MD5 surrogate keys, removed duplicates and validated primary and foreign key integrity across all 11 tables.</li>
+              </ul>
+              <div class="plinks"><a href="https://github.com/Amoghdatascience/Healthcare-Data-Normalization-using-Snowflake-Schema" rel="noopener">View code</a></div>
+            </div>
+          </article>
+
+          <article class="win project" data-cat="data">
+            <div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span class="win-label">Data engineering</span></div>
+            <div class="win-body">
+              <h3 class="card-title">Live-Cell Microscopy Segmentation and Tracking Pipeline</h3>
+              <p class="stack">[Python · Dask · Cellpose · StarDist · Napari]</p>
+              <ul class="points">
+                <li>Built a computer vision pipeline based on the Pertz Lab CellZarr repo, converting 50+ GB of ND2 time-lapse stacks to OME-Zarr.</li>
+                <li>Segmented cells with Cellpose and StarDist and tracked 4,500+ cells with trackastra and ultrack, reviewing results in Napari.</li>
+                <li>Cut peak RAM 68% with Dask chunking so large image stacks process on limited hardware.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="win project" data-cat="web">
+            <div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span class="win-label">Full stack</span></div>
+            <div class="win-body">
+              <h3 class="card-title">Book Recommendation System with GraphQL and REST APIs</h3>
+              <p class="stack">[Python · FastAPI · GraphQL · React · Tailwind CSS]</p>
+              <ul class="points">
+                <li>Built a recommender on 1.15M Book-Crossing ratings, combining popularity ranking with item-based collaborative filtering.</li>
+                <li>Added a Strawberry GraphQL API with a nested similar field, returning a book and two levels of recommendations in one request.</li>
+                <li>Capped results at 50 and query depth at 6, with 8 pytest tests confirming GraphQL results match REST outputs.</li>
+                <li>Built a React and Tailwind CSS front end with reusable search, book card and loader components, served by FastAPI.</li>
+              </ul>
+              <div class="plinks"><a href="https://github.com/Amoghdatascience/book_reccomendation_" rel="noopener">View code</a></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="education" aria-labelledby="education-h">
+        <h2 id="education-h"><span aria-hidden="true">&lt;</span>Education<span aria-hidden="true"> /&gt;</span></h2>
+        <div class="edu">
+          <article class="win">
+            <div class="win-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="win-body">
+              <h3 class="card-title">Rochester Institute of Technology</h3>
+              <p class="card-meta">Master of Science in Data Science</p>
+              <p class="card-sub">Rochester, NY · Aug 2024 to May 2027 · GPA 3.88/4</p>
+              <p class="tools">Coursework: STAT 614 Applied Statistics</p>
+            </div>
+          </article>
+          <article class="win">
+            <div class="win-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="win-body">
+              <h3 class="card-title">Maharashtra Institute of Technology</h3>
+              <p class="card-meta">B.Tech in Computer Science and Engineering, specializing in Intelligent Systems and Analytics</p>
+              <p class="card-sub">Pune, India · Aug 2020 to July 2024 · GPA 7.83/10</p>
+              <p class="tools">Coursework: Operations Research, Data Structures and Algorithms, Advanced Data Structures and Algorithms in C++</p>
+            </div>
+          </article>
+          <article class="win">
+            <div class="win-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="win-body">
+              <h3 class="card-title">Lean Six Sigma Yellow Belt</h3>
+              <p class="card-sub">Certification</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="skills" aria-labelledby="skills-h">
+        <h2 id="skills-h"><span aria-hidden="true">&lt;</span>Skills<span aria-hidden="true"> /&gt;</span></h2>
+        <div class="skill-group"><h3>Languages</h3><ul class="pills"><li>Python</li><li>SQL</li><li>C++</li><li>Go</li><li>Java</li><li>TypeScript</li><li>JavaScript</li><li>SAS</li><li>HTML</li><li>CSS</li></ul></div>
+        <div class="skill-group"><h3>AI and machine learning</h3><ul class="pills"><li>LLM Agents</li><li>RAG</li><li>Tool Calling</li><li>Structured Outputs</li><li>AWS Strands</li><li>NLP</li><li>scikit-learn</li><li>Random Forest</li><li>Gradient Boosting</li><li>CNN-LSTM</li><li>Reinforcement Learning (PPO)</li><li>SciPy</li><li>Optimization</li></ul></div>
+        <div class="skill-group"><h3>Statistics</h3><ul class="pills"><li>A/B Testing</li><li>Hypothesis Testing</li><li>Paired t-Tests</li><li>Confidence Intervals</li><li>Forecasting (MAPE, Bias)</li><li>MTBF Analysis</li></ul></div>
+        <div class="skill-group"><h3>Data engineering</h3><ul class="pills"><li>PySpark</li><li>Kafka</li><li>Microsoft Fabric</li><li>SQL Server</li><li>MySQL</li><li>Vertica</li><li>IBM AS/400</li><li>SQL CTEs</li><li>Views</li><li>Stored Procedures</li><li>UDFs</li><li>Data Lakes</li><li>Data Dictionaries</li><li>Data Quality</li></ul></div>
+        <div class="skill-group"><h3>BI and visualization</h3><ul class="pills"><li>Power BI (DAX, Semantic Models)</li><li>Tableau</li><li>Qlik Sense</li><li>Streamlit</li><li>Excel</li></ul></div>
+        <div class="skill-group"><h3>Systems and tools</h3><ul class="pills"><li>IBM Maximo</li><li>Attune EAM</li><li>ServiceChannel</li><li>Linux</li><li>Docker</li><li>Git</li><li>GitHub Actions</li><li>GitLab CI</li><li>JIRA</li><li>Confluence</li></ul></div>
+        <div class="skill-group"><h3>Domain</h3><ul class="pills"><li>Predictive Maintenance</li><li>Fleet Operations</li><li>CAN Bus and J1939</li><li>Refrigeration and HVAC Fundamentals</li><li>Lean Six Sigma</li></ul></div>
+      </section>
+
+      <section class="section contact" id="contact" aria-labelledby="contact-h">
+        <h2 id="contact-h"><span aria-hidden="true">&lt;</span>Contact<span aria-hidden="true"> /&gt;</span></h2>
+        <p>I’m looking for full-time roles in data science, data engineering and AI engineering, especially where the data comes from real equipment.</p>
+        <a class="mail" href="mailto:amoghnaik1166@gmail.com">amoghnaik1166@gmail.com</a>
+        <div class="hero-actions" style="margin-top:0">
+          <a class="pbtn" href="https://www.linkedin.com/in/am0ghnaik1166/" rel="noopener">LinkedIn</a>
+          <a class="pbtn" href="https://github.com/Amoghdatascience" rel="noopener">GitHub</a>
+          <a class="pbtn" href="resume.pdf">Resume</a>
+        </div>
+      </section>
+    </div>
+
+    <aside class="side" aria-label="Quick facts">
+      <div class="win term">
+        <div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span class="win-label">amogh@portfolio</span></div>
+        <div class="win-body">
+          <dl>
+            <dt>whoami</dt><dd>Amogh Naik</dd>
+            <dt>status</dt><dd>Seeking full-time roles</dd>
+            <dt>education</dt><dd>M.S. Data Science, RIT, May 2027</dd>
+            <dt>focus</dt><dd>Predictive maintenance, LLM agents, data pipelines</dd>
+            <dt>contact</dt><dd><a href="mailto:amoghnaik1166@gmail.com">amoghnaik1166@gmail.com</a></dd>
+            <dt>links</dt><dd class="tl"><a href="https://www.linkedin.com/in/am0ghnaik1166/" rel="noopener">LinkedIn</a><a href="https://github.com/Amoghdatascience" rel="noopener">GitHub</a><a href="resume.pdf">Resume</a></dd>
+            <dt><span class="caret" aria-hidden="true"></span></dt>
+          </dl>
+        </div>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer><div>© 2026 Amogh Naik</div></footer>
+</div>
+
+<script>
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Show more points */
+  document.querySelectorAll('.points[data-show]').forEach(function (list) {
+    var show = parseInt(list.getAttribute('data-show'), 10);
+    var items = Array.prototype.filter.call(list.children, function (el) { return el.tagName === 'LI'; });
+    var btn = list.nextElementSibling;
+    if (!btn || !btn.classList.contains('more') || items.length <= show) return;
+    items.slice(show).forEach(function (li) { li.classList.add('extra'); });
+    function render(open) {
+      list.classList.toggle('is-collapsed', !open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.textContent = open ? 'Show fewer points' : 'Show all ' + items.length + ' points';
+    }
+    btn.hidden = false; render(false);
+    btn.addEventListener('click', function () { render(btn.getAttribute('aria-expanded') !== 'true'); });
+  });
+
+  /* Project filters */
+  var fbtns = document.querySelectorAll('.filters button');
+  var projects = document.querySelectorAll('.project');
+  fbtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var f = b.getAttribute('data-filter');
+      fbtns.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      projects.forEach(function (p) { p.hidden = !(f === 'all' || p.getAttribute('data-cat') === f); });
+    });
+  });
+  /* A link to a hidden project resets the filter first */
+  document.querySelectorAll('a[href="#proj-rag"]').forEach(function (a) {
+    a.addEventListener('click', function () { var all = document.querySelector('.filters [data-filter="all"]'); if (all) all.click(); });
+  });
+
+  /* Binary background */
+  var bin = document.getElementById('binary');
+  function rnd(n) { var s = ''; for (var i = 0; i < n; i++) s += Math.random() < 0.5 ? '0' : '1'; return s; }
+  function fillBinary() {
+    var fs = parseFloat(getComputedStyle(bin).fontSize) || 64;
+    var rows = Math.ceil(window.innerHeight / (fs * 1.3)) + 1;
+    var cols = Math.ceil(window.innerWidth / (fs * 0.55)) + 2;
+    var html = '';
+    for (var r = 0; r < rows; r++) html += '<div>' + rnd(cols) + '</div>';
+    bin.innerHTML = html;
+  }
+  fillBinary();
+  var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(fillBinary, 200); });
+  if (!reduce) {
+    setInterval(function () {
+      var rowsEl = bin.children; if (!rowsEl.length) return;
+      for (var k = 0; k < 3; k++) {
+        var row = rowsEl[Math.floor(Math.random() * rowsEl.length)];
+        var t = row.textContent, i = Math.floor(Math.random() * t.length);
+        row.textContent = t.slice(0, i) + (t[i] === '0' ? '1' : '0') + t.slice(i + 1);
+      }
+    }, 450);
+  }
+
+  /* ASCII scenes: jet engine, truck engine, sensor graphs, neural network */
+  var pre = document.getElementById('fan');
+  var capEl = document.getElementById('sceneCap');
+  var W = 96, H = 56, RAMP = ' .:-=+*#%@', aspect = 0.6, TWO_PI = Math.PI * 2;
+
+  function hash(n) { var x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
+  function mod(a, b) { return ((a % b) + b) % b; }
+  function grid() { var g = new Array(W * H); for (var i = 0; i < g.length; i++) g[i] = ' '; return g; }
+  function put(g, x, y, ch) { x = Math.round(x); y = Math.round(y); if (x >= 0 && x < W && y >= 0 && y < H) g[y * W + x] = ch; }
+  function text(g, x, y, str) { for (var i = 0; i < str.length; i++) put(g, x + i, y, str[i]); }
+  function hline(g, x0, x1, y, ch) { for (var x = x0; x <= x1; x++) put(g, x, y, ch); }
+  function vline(g, x, y0, y1, ch) { for (var y = y0; y <= y1; y++) put(g, x, y, ch); }
+  function fill(g, x0, y0, x1, y1, ch) { for (var y = y0; y <= y1; y++) for (var x = x0; x <= x1; x++) put(g, x, y, ch); }
+  function box(g, x0, y0, x1, y1) {
+    hline(g, x0, x1, y0, '-'); hline(g, x0, x1, y1, '-'); vline(g, x0, y0, y1, '|'); vline(g, x1, y0, y1, '|');
+    put(g, x0, y0, '+'); put(g, x1, y0, '+'); put(g, x0, y1, '+'); put(g, x1, y1, '+');
+  }
+  function line(g, x0, y0, x1, y1, ch, step) {
+    x0 = Math.round(x0); y0 = Math.round(y0); x1 = Math.round(x1); y1 = Math.round(y1);
+    var c = ch;
+    if (!c) {
+      var px = (x1 - x0) * aspect, py = (y1 - y0), sl = Math.abs(py) / (Math.abs(px) + 1e-6);
+      c = sl < 0.45 ? '-' : sl > 2.4 ? '|' : (px * py > 0 ? '\\' : '/');
+    }
+    var dx = Math.abs(x1 - x0), sx = x0 < x1 ? 1 : -1, dy = -Math.abs(y1 - y0), sy = y0 < y1 ? 1 : -1, err = dx + dy;
+    for (var n = 0; n < 400; n++) {
+      if (!step || n % step === 0) put(g, x0, y0, c);
+      if (x0 === x1 && y0 === y1) break;
+      var e2 = 2 * err;
+      if (e2 >= dy) { err += dy; x0 += sx; }
+      if (e2 <= dx) { err += dx; y0 += sy; }
+    }
+  }
+  function disc(g, cx, cy, r, ch) {
+    var rx = r / aspect;
+    for (var y = Math.floor(cy - r); y <= Math.ceil(cy + r); y++)
+      for (var x = Math.floor(cx - rx); x <= Math.ceil(cx + rx); x++) {
+        var dx = (x - cx) * aspect, dy = y - cy;
+        if (dx * dx + dy * dy <= r * r) put(g, x, y, ch);
+      }
+  }
+
+  function jet(lt) {
+    var g = grid(), rot = lt * 0.0022, R = (H / 2 - 1) / 1.1, N = 12;
+    for (var y = 0; y < H; y++) {
+      var py = y - H / 2 + 0.5;
+      for (var x = 0; x < W; x++) {
+        var px = (x - W / 2 + 0.5) * aspect, r = Math.sqrt(px * px + py * py) / R, th = Math.atan2(py, px);
+        var light = Math.cos(th + 2.3), b = -1;
+        if (r >= 1.0 && r < 1.1) b = 0.62 + 0.33 * light;
+        else if (r >= 0.95 && r < 1.0) b = 0.1;
+        else if (r >= 0.27 && r < 0.95) {
+          var a = (th + rot) / TWO_PI * N + (r - 0.27) * 0.9, f = a - Math.floor(a);
+          b = f < 0.55 ? (0.35 + 0.6 * (1 - f / 0.55)) * (0.6 + 0.4 * r) + 0.12 * light : 0.02;
+        } else if (r >= 0.24 && r < 0.27) b = 0.08;
+        else if (r < 0.24) {
+          var s = (th - rot * 0.6) / TWO_PI + r * 2.2, sf = s - Math.floor(s);
+          b = sf < 0.16 ? 0.2 : 0.95 - r * 1.8 + 0.15 * light;
+        }
+        if (b >= 0) g[y * W + x] = RAMP[Math.max(0, Math.min(9, Math.floor(b * 10)))];
+      }
+    }
+    return g;
+  }
+
+  function engine(lt) {
+    var g = grid(), th = lt * 0.0042, flick = Math.floor(lt / 70);
+    var offs = [0, 3 * Math.PI, Math.PI, 2 * Math.PI];
+    for (var by = 7; by <= 31; by++) for (var bx2 = 7; bx2 <= 88; bx2++) if ((bx2 + by) % 3 === 0) put(g, bx2, by, '.');
+    hline(g, 6, 89, 6, '='); vline(g, 6, 6, 32, '#'); vline(g, 89, 6, 32, '#');
+    var pins = [];
+    for (var i = 0; i < 4; i++) {
+      var cx = 18 + 20 * i, c = mod(th + offs[i], 4 * Math.PI), a = mod(c, TWO_PI);
+      var top = Math.round(12 + 11 * (1 - Math.cos(a)) / 2);
+      fill(g, cx - 7, 10, cx + 7, 32, ' ');
+      vline(g, cx - 8, 10, 32, '#'); vline(g, cx + 8, 10, 32, '#');
+      for (var y = 10; y < top; y++) for (var x = cx - 7; x <= cx + 7; x++) {
+        var rr = hash(x * 13.1 + y * 7.3 + flick * 1.7), ch = ' ';
+        if (c < Math.PI) { var k = c / Math.PI; if (rr < 0.95 - k * 0.8) ch = '@%#*+=-'[Math.floor(rr * 7)] || '*'; }
+        else if (c < 2 * Math.PI) { if (rr < 0.14) ch = '~'; }
+        else if (c < 3 * Math.PI) { if (rr < 0.16) ch = '.'; }
+        else if (rr < 0.38) ch = ':';
+        put(g, x, y, ch);
+      }
+      put(g, cx, 3, '#'); put(g, cx, 4, '|'); put(g, cx, 5, '|');
+      if (c > 4 * Math.PI - 0.3 || c < 0.12) { put(g, cx - 1, 7, '\\'); put(g, cx, 7, '*'); put(g, cx + 1, 7, '/'); put(g, cx - 2, 8, '*'); put(g, cx + 2, 8, '*'); put(g, cx, 2, '*'); }
+      hline(g, cx - 7, cx + 7, top, '=');
+      hline(g, cx - 7, cx + 7, top + 1, '-');
+      fill(g, cx - 7, top + 2, cx + 7, top + 5, '%');
+      pins.push({ px: cx, py: top + 3, kx: cx + 5.5 * Math.sin(a) / aspect, ky: 41 - 5.5 * Math.cos(a), a: a, cx: cx });
+    }
+    fill(g, 5, 34, 90, 49, ' ');
+    box(g, 4, 33, 91, 50);
+    for (var x2 = 5; x2 <= 90; x2++) put(g, x2, 48, Math.sin(x2 * 0.45 + lt * 0.004) > 0 ? '~' : '-');
+    hline(g, 2, 93, 41, '=');
+    pins.forEach(function (p) {
+      disc(g, p.cx - 3 * Math.sin(p.a) / aspect, 41 + 3 * Math.cos(p.a), 2.6, '#');
+      line(g, p.px, p.py, p.kx, p.ky, null); line(g, p.px + 1, p.py, p.kx + 1, p.ky, null);
+      put(g, p.px, p.py, 'O');
+      disc(g, p.kx, p.ky, 1.2, '@');
+    });
+    return g;
+  }
+
+  function graphs(lt) {
+    var g = grid();
+    box(g, 2, 1, 93, 31); text(g, 5, 2, 'vibration sensor, live');
+    var x0 = 11, x1 = 90, lim = 10;
+    vline(g, 9, 4, 29, '|'); hline(g, 9, 91, 29, '-'); put(g, 9, 29, '+');
+    for (var tx = 19; tx <= 89; tx += 10) put(g, tx, 29, '+');
+    [8, 14, 20, 26].forEach(function (ty) { put(g, 8, ty, '-'); });
+    for (var lx = x0; lx <= x1; lx += 2) put(g, lx, lim, '-');
+    text(g, 85, lim - 1, 'limit');
+    var off = Math.floor(lt * 0.014), prev = null;
+    for (var i = 0; i <= x1 - x0; i++) {
+      var k = i + off;
+      var v = 0.42 + 0.13 * Math.sin(k * 0.19) + 0.07 * Math.sin(k * 0.051 + 2) + 0.09 * (hash(k) - 0.5) + (hash(k * 3.1) > 0.965 ? 0.22 + 0.38 * hash(k * 7.7) : 0);
+      var y = Math.max(5, Math.min(27, Math.round(27 - v * 21)));
+      if (prev !== null && Math.abs(y - prev) > 1) { var a0 = Math.min(y, prev) + 1, a1 = Math.max(y, prev) - 1; vline(g, x0 + i, a0, a1, ':'); }
+      put(g, x0 + i, y, y <= lim ? '@' : '*');
+      if (y <= lim) put(g, x0 + i, y - 1, 'v');
+      prev = y;
+    }
+    box(g, 2, 33, 46, 54); text(g, 5, 34, 'failures by type');
+    hline(g, 4, 44, 53, '-');
+    for (var j = 0; j < 6; j++) {
+      var hgt = Math.round(3 + 12 * (0.5 + 0.5 * Math.sin(lt * 0.0012 + j * 1.3)) * (0.45 + 0.55 * hash(j + 1)));
+      var bx = 7 + j * 6;
+      for (var yy = 52; yy > 52 - hgt; yy--) hline(g, bx, bx + 3, yy, yy === 53 - hgt ? '=' : '#');
+    }
+    box(g, 49, 33, 93, 54); text(g, 52, 34, 'health index, RUL');
+    var pr = Math.min(1, lt / 3200), now = 74, failY = 50;
+    for (var fx = 52; fx <= 91; fx += 2) put(g, fx, failY, '.');
+    text(g, 88, failY - 1, 'fail');
+    function hy(x) { var u = (x - 52) / 40; return 37 + Math.round((u * u) * 15); }
+    for (var ox = 52; ox <= now; ox++) {
+      if ((ox - 52) / (now - 52) > pr) break;
+      put(g, ox, hy(ox) + (hash(ox * 2.3) > 0.7 ? -1 : 0), 'o');
+    }
+    if (lt > 3600) {
+      vline(g, now, 37, 52, ':'); text(g, now - 1, 36, 'now');
+      var cross = now;
+      for (var fx2 = now + 1; fx2 <= 92; fx2++) { var fy = hy(fx2); if (fy >= failY) { cross = fx2; break; } if (fx2 % 2 === 0) put(g, fx2, fy, '+'); }
+      if (lt > 4300) {
+        put(g, cross, failY, 'X');
+        put(g, now + 1, 52, '<'); hline(g, now + 2, cross - 1, 52, '-'); put(g, cross, 52, '>');
+        text(g, Math.round((now + cross) / 2) - 1, 51, 'RUL');
+      }
+    }
+    return g;
+  }
+
+  function network(lt) {
+    var g = grid(), counts = [4, 5, 5, 3], xs = [14, 37, 60, 83], P = 3200;
+    var cycle = Math.floor(lt / P), w = (mod(lt, P) / P) * 4.2 - 0.6;
+    var nodes = counts.map(function (cnt, L) {
+      var arr = [], sp = 44 / cnt;
+      for (var j = 0; j < cnt; j++) arr.push({ x: xs[L], y: 6 + sp * (j + 0.5) });
+      return arr;
+    });
+    for (var L = 0; L < 3; L++) nodes[L].forEach(function (a, i) { nodes[L + 1].forEach(function (b, j) { line(g, a.x, a.y, b.x, b.y, '.', 3); }); });
+    for (var L2 = 0; L2 < 3; L2++) {
+      var q = w - L2;
+      if (q > 0 && q < 1) nodes[L2].forEach(function (a, i) { nodes[L2 + 1].forEach(function (b, j) {
+        if (hash(L2 * 100 + i * 10 + j + cycle * 7) < 0.45) return;
+        var q2 = Math.max(0, q - 0.06), q3 = Math.max(0, q - 0.12);
+        put(g, a.x + (b.x - a.x) * q3, a.y + (b.y - a.y) * q3, ':');
+        put(g, a.x + (b.x - a.x) * q2, a.y + (b.y - a.y) * q2, '+');
+        put(g, a.x + (b.x - a.x) * q, a.y + (b.y - a.y) * q, '@');
+      }); });
+    }
+    var winner = cycle % 3;
+    nodes.forEach(function (arr, L) {
+      arr.forEach(function (n, j) {
+        var act = Math.max(0, 1 - Math.abs(w - L) * 1.4) * (0.45 + 0.55 * hash(L * 10 + j + cycle * 31));
+        if (L === 3) act = Math.max(0, 1 - Math.abs(w - L) * 1.0) * (j === winner ? 1 : 0.3);
+        disc(g, n.x, n.y, 2.6, 'o');
+        disc(g, n.x, n.y, 1.7, act < 0.08 ? ' ' : RAMP[Math.min(9, 2 + Math.floor(act * 8))]);
+      });
+    });
+    ['temp', 'vib', 'rpm', 'hours'].forEach(function (lab, j) { text(g, 1, Math.round(nodes[0][j].y), lab); });
+    ['ok', 'watch', 'fail'].forEach(function (lab, j) { text(g, 89, Math.round(nodes[3][j].y), lab); });
+    if (w > 2.7 && w < 3.6) put(g, 88, Math.round(nodes[3][winner].y), '>');
+    return g;
+  }
+
+  /* Fleet dispatch simulation: cars matched to ride requests on a city grid */
+  function rng32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  var NX = 9, NY = 9, sim = null;
+  function nx(i) { return 4 + 11 * i; }
+  function ny(j) { return 4 + 6 * j; }
+  function manh(a, b) { return Math.abs(a.i - b.i) + Math.abs(a.j - b.j); }
+  function route(a, b) {
+    var path = [], i = a.i, j = a.j;
+    while (i !== b.i) { i += i < b.i ? 1 : -1; path.push({ i: i, j: j }); }
+    while (j !== b.j) { j += j < b.j ? 1 : -1; path.push({ i: i, j: j }); }
+    return path;
+  }
+  function resetSim() {
+    var r = rng32(11);
+    sim = { t: 0, r: r, cars: [], reqs: [], served: 0, nextReq: 100, hot: { i: 6, j: 2 }, nextHot: 4500 };
+    for (var k = 0; k < 12; k++) sim.cars.push({ n: { i: Math.floor(r() * NX), j: Math.floor(r() * NY) }, path: [], prog: 0, state: 'idle', idle: 0, req: null });
+  }
+  function stepSim() {
+    var S = sim, r = S.r;
+    S.t += 100;
+    if (S.t >= S.nextHot) { S.hot = { i: 1 + Math.floor(r() * (NX - 2)), j: 1 + Math.floor(r() * (NY - 2)) }; S.nextHot += 4500; }
+    if (S.t >= S.nextReq) {
+      var near = r() < 0.7, ri, rj;
+      if (near) { ri = Math.max(0, Math.min(NX - 1, S.hot.i + Math.floor(r() * 5) - 2)); rj = Math.max(0, Math.min(NY - 1, S.hot.j + Math.floor(r() * 5) - 2)); }
+      else { ri = Math.floor(r() * NX); rj = Math.floor(r() * NY); }
+      var di = Math.floor(r() * NX), dj = Math.floor(r() * NY);
+      if (di === ri && dj === rj) di = (di + 3) % NX;
+      S.reqs.push({ i: ri, j: rj, d: { i: di, j: dj }, car: null });
+      S.nextReq += 260 + r() * 380;
+    }
+    S.reqs.forEach(function (q) {
+      if (q.car) return;
+      var best = null, bd = 1e9;
+      S.cars.forEach(function (c) { if (c.state === 'idle') { var d = manh(c.n, q) + (c.path.length ? 1 : 0); if (d < bd) { bd = d; best = c; } } });
+      if (best) {
+        if (best.path.length) { best.n = best.path[0]; best.prog = 0; }
+        best.state = 'pick'; best.req = q; q.car = best; best.path = route(best.n, q);
+      }
+    });
+    S.cars.forEach(function (c) {
+      if (c.path.length) {
+        c.prog += 0.3;
+        if (c.prog >= 1) { c.n = c.path.shift(); c.prog = 0; }
+      }
+      if (!c.path.length) {
+        if (c.state === 'pick') {
+          c.state = 'ride'; var q = c.req; S.reqs.splice(S.reqs.indexOf(q), 1); c.path = route(c.n, q.d); c.dest = q.d;
+          if (!c.path.length) { c.state = 'idle'; S.served++; }
+        } else if (c.state === 'ride') { c.state = 'idle'; c.idle = 0; S.served++; c.req = null; }
+        else {
+          c.idle += 100;
+          if (c.idle > 1200 && manh(c.n, S.hot) > 2) { var step = route(c.n, S.hot)[0]; if (step) c.path = [step]; }
+        }
+      }
+    });
+  }
+  function fleet(lt) {
+    if (!sim || lt < sim.t) resetSim();
+    var guard = 0;
+    while (sim.t + 100 <= lt && guard++ < 600) stepSim();
+    var g = grid(), S = sim;
+    for (var y = 4; y <= 52; y++) for (var x = 4; x <= 92; x++) if ((x * 3 + y * 5) % 7 === 0) put(g, x, y, '.');
+    for (var j = 0; j < NY; j++) hline(g, 4, 92, ny(j), '-');
+    for (var i = 0; i < NX; i++) vline(g, nx(i), 4, 52, '|');
+    for (var i2 = 0; i2 < NX; i2++) for (var j2 = 0; j2 < NY; j2++) put(g, nx(i2), ny(j2), '+');
+    function pos(c) {
+      if (!c.path.length) return { x: nx(c.n.i), y: ny(c.n.j) };
+      var a = c.n, b = c.path[0];
+      return { x: nx(a.i) + (nx(b.i) - nx(a.i)) * c.prog, y: ny(a.j) + (ny(b.j) - ny(a.j)) * c.prog };
+    }
+    S.cars.forEach(function (c) { if (c.state === 'pick') { var p = pos(c); line(g, p.x, p.y, nx(c.req.i), ny(c.req.j), ':', 2); } });
+    S.cars.forEach(function (c) { if (c.state === 'ride' && c.dest) put(g, nx(c.dest.i), ny(c.dest.j), 'x'); });
+    var blink = Math.floor(lt / 300) % 2;
+    S.reqs.forEach(function (q) { if (!q.car || q.car.state === 'pick') put(g, nx(q.i), ny(q.j), blink ? '?' : '!'); });
+    S.cars.forEach(function (c) {
+      var p = pos(c), x = Math.round(p.x), y = Math.round(p.y);
+      var lab = c.state === 'ride' ? '[@]' : c.state === 'pick' ? '(O)' : '(o)';
+      text(g, x - 1, y, lab);
+    });
+    var waiting = S.reqs.filter(function (q) { return true; }).length;
+    text(g, 2, 1, 'fleet dispatch simulation');
+    var st = 'served ' + S.served + '   waiting ' + waiting;
+    text(g, W - st.length - 2, 1, st);
+    text(g, 2, 54, '(o) idle   (O) heading to rider   [@] rider on board   ? request   x drop-off');
+    return g;
+  }
+
+  var scenes = [
+    { draw: jet, cap: 'Jet engines: predicting failures from flight and maintenance data' },
+    { draw: engine, cap: 'Truck engines: finding why the same repair keeps coming back' },
+    { draw: graphs, cap: 'Sensor data: catching drift before it turns into a breakdown' },
+    { draw: network, cap: 'Machine learning: models that turn that data into decisions' },
+    { draw: fleet, cap: 'Simulation: dispatching a robotaxi fleet to cut rider wait and empty miles' }
+  ];
+  var DUR = 5000, TRANS = 900;
+  var cur = 0, next = -1, t0 = 0, tt = 0, noise = null;
+
+  function fit() {
+    var probe = document.createElement('span');
+    probe.textContent = '0000000000';
+    probe.style.cssText = 'position:absolute;visibility:hidden;white-space:pre;font-size:100px;font-family:' + getComputedStyle(pre).fontFamily;
+    document.body.appendChild(probe);
+    aspect = probe.getBoundingClientRect().width / 1000 || 0.6;
+    probe.remove();
+    var avail = pre.parentElement.clientWidth;
+    pre.style.fontSize = Math.min(10, avail / (W * aspect)).toFixed(2) + 'px';
+  }
+  function setTabs(k) { capEl.textContent = scenes[k].cap; }
+  function go(k, now) {
+    if (k === cur && next < 0) return;
+    if (reduce) { cur = k; next = -1; setTabs(k); pre.textContent = toText(scenes[k].draw(4800)); return; }
+    if (next >= 0) { cur = next; t0 = tt; }
+    next = k; tt = now; noise = new Float32Array(W * H);
+    for (var i = 0; i < noise.length; i++) noise[i] = Math.random();
+    setTabs(k);
+  }
+  function toText(g) { var out = ''; for (var y = 0; y < H; y++) out += g.slice(y * W, y * W + W).join('') + '\n'; return out; }
+  function render(now) {
+    if (next >= 0) {
+      var p = (now - tt) / TRANS;
+      if (p >= 1) { cur = next; next = -1; t0 = tt; }
+      else {
+        var A = scenes[cur].draw(now - t0), B = scenes[next].draw(now - tt), M = new Array(W * H);
+        for (var i = 0; i < M.length; i++) {
+          var n = noise[i];
+          M[i] = n < p - 0.12 ? B[i] : n < p + 0.12 ? (Math.random() < 0.5 ? '0' : '1') : A[i];
+        }
+        pre.textContent = toText(M);
+        return;
+      }
+    }
+    pre.textContent = toText(scenes[cur].draw(now - t0));
+  }
+
+  fit();
+  setTabs(0);
+  pre.textContent = toText(scenes[0].draw(reduce ? 4800 : 0));
+  window.addEventListener('resize', fit);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  function advance() { go(((next >= 0 ? next : cur) + 1) % scenes.length, performance.now()); }
+  pre.addEventListener('click', advance);
+  pre.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); advance(); }
+  });
+
+  if (!reduce) {
+    var visible = true, last = 0;
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(pre);
+    }
+    t0 = performance.now();
+    (function loop(now) {
+      if (visible && !document.hidden && now - last > 40) {
+        if (next < 0 && now - t0 > DUR) go((cur + 1) % scenes.length, now);
+        render(now); last = now;
+      } else if (!visible && next < 0) {
+        t0 += now - (last || now); last = now;
+      }
+      requestAnimationFrame(loop);
+    })(performance.now());
+  }
+})();
+</script>
+</body>
+</html>
