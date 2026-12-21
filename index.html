@@ -72,11 +72,11 @@
 
   /* Hero */
   .hero { min-height: 100vh; display: flex; align-items: center; padding: 104px 0 56px; }
-  .hero .wrap { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 32px; align-items: center; width: 100%; }
+  .hero .wrap { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 24px; align-items: center; width: 100%; max-width: 1480px; }
   .hero-text { text-align: center; }
   .tagname {
     font-weight: 700; color: var(--fg); line-height: 1.05;
-    font-size: clamp(2.25rem, 1rem + 4.6vw, 5.25rem); letter-spacing: 0;
+    font-size: clamp(2.25rem, 0.9rem + 3.4vw, 4.5rem); letter-spacing: 0;
   }
   .tagname .br { color: var(--fg); }
   .role { color: var(--fg); font-weight: 600; font-size: clamp(1.375rem, 1rem + 1.2vw, 2rem); margin-top: 14px; }
@@ -92,7 +92,7 @@
   .pbtn.solid { background: var(--fg); color: var(--bg); }
   .pbtn.solid:hover { background: #d9d9d9; border-color: #d9d9d9; }
 
-  .ascii { position: relative; display: flex; flex-direction: column; align-items: center; }
+  .ascii { position: relative; display: flex; flex-direction: column; align-items: center; margin: 0; }
   .ascii pre {
     margin: 0; font-family: var(--mono); line-height: 1; color: var(--fg);
     white-space: pre; letter-spacing: 0; font-size: 8px;
@@ -248,7 +248,7 @@
         <h1 class="tagname"><span class="br" aria-hidden="true">&lt;</span>AmoghNaik<span class="br" aria-hidden="true"> /&gt;</span></h1>
         <p class="role">Data and AI Enthusiast</p>
         <p class="meta"><span class="dot" aria-hidden="true"></span>Seeking full-time roles</p>
-        <p class="meta">M.S. Data Science · RIT · May 2027</p>
+        <p class="meta">M.S. Data Science · RIT</p>
         <div class="hero-actions">
           <a class="pbtn solid" href="mailto:amoghnaik1166@gmail.com">Get in touch</a>
           <a class="pbtn" href="https://www.linkedin.com/in/am0ghnaik1166/" rel="noopener">LinkedIn</a>
@@ -968,7 +968,9 @@
     aspect = probe.getBoundingClientRect().width / 1000 || 0.6;
     probe.remove();
     var avail = pre.parentElement.clientWidth;
-    pre.style.fontSize = Math.min(10, avail / (W * aspect)).toFixed(2) + 'px';
+    var wb = avail / (W * aspect);
+    var fs = innerWidth >= 900 ? Math.min(15, wb, Math.max(10, (innerHeight - 180) / H)) : Math.min(10, wb);
+    pre.style.fontSize = fs.toFixed(2) + 'px';
   }
   function setTabs(k) { capEl.textContent = scenes[k].cap; }
   function go(k, now) {
